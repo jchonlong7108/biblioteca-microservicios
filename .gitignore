@@ -1,0 +1,9 @@
+# Ignorar dependencias de Node en cualquier nivel
+**/node_modules/
+**/dist/
+
+# Ignorar archivos de entorno
+**/.env
+
+# Ignorar archivos de Angular
+**/.angular/

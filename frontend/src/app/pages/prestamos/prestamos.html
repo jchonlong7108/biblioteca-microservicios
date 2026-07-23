@@ -1,0 +1,53 @@
+<h2 class="text-2xl font-bold mb-6">Gestión de Préstamos</h2>
+
+<div class="bg-white p-4 rounded shadow mb-6">
+  <h3 class="font-semibold mb-4">Nuevo Préstamo</h3>
+  <form (ngSubmit)="crear()" class="flex gap-4 items-end">
+    <div class="flex-1">
+      <label class="block text-xs">Seleccionar Cliente</label>
+      <select [(ngModel)]="nuevoPrestamo.id_usuario_cliente" name="cliente" required class="border p-2 rounded w-full bg-white">
+        <option value="" disabled>-- Seleccione --</option>
+        @for (cliente of usuariosClientes; track cliente.id) {
+          <option [value]="cliente.id">{{ cliente.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="flex-1">
+      <label class="block text-xs">Seleccionar Libro (En Stock)</label>
+      <select [(ngModel)]="nuevoPrestamo.id_libro" name="libro" required class="border p-2 rounded w-full bg-white">
+        <option value="" disabled>-- Seleccione --</option>
+        @for (libro of librosDisponibles; track libro.id) {
+          <option [value]="libro.id">{{ libro.titulo }}</option>
+        }
+      </select>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Registrar Préstamo</button>
+  </form>
+</div>
+
+<div class="bg-white rounded shadow overflow-hidden">
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-gray-100 border-b"><th class="p-3">ID Préstamo</th><th class="p-3">ID Cliente</th><th class="p-3">ID Libro</th><th class="p-3">Estado</th><th class="p-3">Acción</th></tr>
+    </thead>
+    <tbody>
+      @for (p of prestamos; track p.id) {
+      <tr class="border-b hover:bg-gray-50">
+        <td class="p-3">{{ p.id }}</td>
+        <td class="p-3">{{ getNombreCliente(p.id_usuario_cliente) }}</td>
+        <td class="p-3">{{ getTituloLibro(p.id_libro) }}</td>
+        <td class="p-3">
+          <span class="px-2 py-1 rounded text-xs text-white" [class.bg-green-500]="p.estado === 'ACTIVO'" [class.bg-gray-500]="p.estado === 'DEVUELTO'">
+            {{ p.estado }}
+          </span>
+        </td>
+        <td class="p-3">
+          @if (p.estado === 'ACTIVO') {
+            <button (click)="devolver(p.id)" class="text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded hover:bg-indigo-200">Marcar Devuelto</button>
+          }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

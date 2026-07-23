@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Color de fondo por defecto para toda la aplicación */
+body {
+  @apply bg-gray-50 text-gray-800;
+}

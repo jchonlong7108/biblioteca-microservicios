@@ -1,0 +1,43 @@
+<h2 class="text-2xl font-bold mb-6">Catálogo de Libros</h2>
+
+@if (rolUsuario === 'ADMIN') {
+<div class="bg-white p-4 rounded shadow mb-6">
+  <h3 class="font-semibold mb-4">{{ editandoId ? 'Editar Libro' : 'Registrar Nuevo Libro' }}</h3>
+  <form (ngSubmit)="guardar()" class="flex gap-4 items-end flex-wrap">
+    <div><label class="block text-xs">Título</label><input type="text" [(ngModel)]="nuevoLibro.titulo" name="titulo" required class="border p-2 rounded w-full"></div>
+    <div><label class="block text-xs">Autor</label><input type="text" [(ngModel)]="nuevoLibro.autor" name="autor" required class="border p-2 rounded w-full"></div>
+    <div><label class="block text-xs">ISBN</label><input type="text" [(ngModel)]="nuevoLibro.isbn" name="isbn" required class="border p-2 rounded w-full"></div>
+    <div><label class="block text-xs">Stock Total</label><input type="number" [(ngModel)]="nuevoLibro.stock_total" name="stock" required class="border p-2 rounded w-24"></div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">{{ editandoId ? 'Actualizar' : 'Guardar' }}</button>
+    @if(editandoId) { <button type="button" (click)="cancelarEdicion()" class="bg-gray-400 text-white px-4 py-2 rounded">Cancelar</button> }
+  </form>
+</div>
+}
+
+<div class="bg-white rounded shadow overflow-hidden w-full overflow-x-auto">
+  <table class="w-full text-left border-collapse min-w-full">
+    <thead>
+      <tr class="bg-gray-100 border-b"><th class="p-3">ID</th><th class="p-3">Título</th><th class="p-3">Autor</th><th class="p-3">Stock</th>@if(rolUsuario === 'ADMIN') { <th class="p-3">Acciones</th> }</tr>
+    </thead>
+    <tbody>
+      @for (libro of libros; track libro.id) {
+      <tr class="border-b hover:bg-gray-50">
+        <td class="p-3">{{ libro.id }}</td>
+        <td class="p-3 font-medium">{{ libro.titulo }}</td>
+        <td class="p-3">{{ libro.autor }}</td>
+        <td class="p-3">
+          <span class="px-2 py-1 rounded text-xs text-white" [class.bg-green-500]="libro.stock_disponible > 0" [class.bg-red-500]="libro.stock_disponible === 0">
+            {{ libro.stock_disponible }} / {{ libro.stock_total }}
+          </span>
+        </td>
+        @if(rolUsuario === 'ADMIN') {
+        <td class="p-3">
+          <button (click)="seleccionar(libro)" class="text-blue-500 mr-2">Editar</button>
+          <button (click)="eliminar(libro.id)" class="text-red-500">Eliminar</button>
+        </td>
+        }
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

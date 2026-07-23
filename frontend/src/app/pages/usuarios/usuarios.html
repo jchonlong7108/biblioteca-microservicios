@@ -1,0 +1,49 @@
+<h2 class="text-2xl font-bold mb-6">Gestión de Usuarios</h2>
+
+<div class="bg-white p-4 rounded shadow mb-6">
+  <h3 class="font-semibold mb-4">{{ editandoId ? 'Editar Usuario' : 'Crear Nuevo Usuario' }}</h3>
+  <form (ngSubmit)="guardar()" class="flex gap-4 items-end flex-wrap">
+    <div><label class="block text-xs">Nombre</label><input type="text" [(ngModel)]="nuevoUsuario.nombre" name="nombre" required class="border p-2 rounded w-full"></div>
+    <div><label class="block text-xs">Email</label><input type="email" [(ngModel)]="nuevoUsuario.email" name="email" required class="border p-2 rounded w-full"></div>
+    
+    <!-- El campo de contraseña solo aparece si el rol NO es CLIENTE -->
+    @if(nuevoUsuario.rol !== 'CLIENTE') {
+      <div><label class="block text-xs">Contraseña</label><input type="text" [(ngModel)]="nuevoUsuario.password_hash" name="pass" class="border p-2 rounded w-full"></div>
+    }
+
+    <div>
+      <label class="block text-xs">Rol</label>
+      <select [(ngModel)]="nuevoUsuario.rol" name="rol" class="border p-2 rounded bg-white">
+        <option value="CLIENTE">CLIENTE</option>
+        @if(rolUsuario === 'ADMIN') {
+          <option value="BIBLIOTECARIO">BIBLIOTECARIO</option>
+          <option value="ADMIN">ADMIN</option>
+        }
+      </select>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">{{ editandoId ? 'Actualizar' : 'Crear' }}</button>
+    @if(editandoId) { <button type="button" (click)="cancelarEdicion()" class="bg-gray-400 text-white px-4 py-2 rounded">Cancelar</button> }
+  </form>
+</div>
+
+<div class="bg-white rounded shadow overflow-hidden w-full overflow-x-auto">
+  <table class="w-full text-left border-collapse min-w-full">
+    <thead>
+      <tr class="bg-gray-100 border-b"><th class="p-3">ID</th><th class="p-3">Nombre</th><th class="p-3">Email</th><th class="p-3">Rol</th><th class="p-3">Acciones</th></tr>
+    </thead>
+    <tbody>
+      @for (user of usuarios; track user.id) {
+      <tr class="border-b hover:bg-gray-50">
+        <td class="p-3">{{ user.id }}</td>
+        <td class="p-3">{{ user.nombre }}</td>
+        <td class="p-3">{{ user.email }}</td>
+        <td class="p-3 font-semibold text-gray-600">{{ user.rol }}</td>
+        <td class="p-3">
+          <button (click)="seleccionar(user)" class="text-blue-500 mr-2">Editar</button>
+          @if(rolUsuario === 'ADMIN') { <button (click)="eliminar(user.id)" class="text-red-500">Eliminar</button> }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
