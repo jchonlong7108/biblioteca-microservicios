@@ -1,5 +1,7 @@
 # Sistema de Gestión de Biblioteca (Arquitectura de Microservicios)
 
+## Autor: Jorge Patricio Chonlong Alcívar
+
 Este proyecto es una aplicación web integral para la gestión de una biblioteca, construida bajo una arquitectura distribuida de microservicios en el backend y una interfaz de usuario moderna (SPA) en el frontend.
 
 ## 🚀 Tecnologías Utilizadas
